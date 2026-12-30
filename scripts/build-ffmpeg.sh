@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the TrueHD, MLP and DTS audio decoders of FFmpeg for Android (ARM 32 and 64 bits).
+# Builds the TrueHD, MLP, DTS, AC-3 and E-AC-3 audio decoders of FFmpeg for Android (ARM 32 and 64 bits).
 # Needs Android NDK 26.1.10909125 and CMake 3.22.1 from the Android SDK. See README.md.
 set -euo pipefail
 
@@ -29,7 +29,7 @@ awk '/--libdir=android-libs\/x86 /{exit} {print}' "$JNI/build_ffmpeg.sh" | sed '
           -e 's/--disable-shared$/--enable-shared --extra-ldsoflags=-Wl,-z,max-page-size=16384/' > "$WORK/build_arm.sh"
 grep -q -- --enable-shared "$WORK/build_arm.sh" || { echo "Media3 script has changed, check it." >&2; exit 1; }
 rm -rf "$FFMPEG/android-libs" "$WORK/out" "$WORK/jni"
-bash "$WORK/build_arm.sh" "$WORK/media/libraries/decoder_ffmpeg/src/main" "$NDK" "$HOST" 26 truehd mlp dca
+bash "$WORK/build_arm.sh" "$WORK/media/libraries/decoder_ffmpeg/src/main" "$NDK" "$HOST" 26 truehd mlp dca ac3 eac3
 
 # Media3's CMakeLists, linking the shared libraries instead of the static ones.
 mkdir -p "$WORK/jni"

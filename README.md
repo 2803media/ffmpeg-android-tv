@@ -7,7 +7,7 @@ GNU LGPL 2.1.
 
 - FFmpeg 6.1.7 (tag `n6.1.7`, commit `64f08760e20e4b48b5278f1cc1f8829f3c198f5c`), **unmodified**.
 - Libraries: `libavcodec.so`, `libavutil.so`, `libswresample.so`, for `armeabi-v7a` and `arm64-v8a`.
-- Decoders: `truehd`, `mlp`, `dca` only. No `--enable-gpl`, no `--enable-nonfree`, no `--enable-version3`.
+- Decoders: `truehd`, `mlp`, `dca`, `ac3`, `eac3` only. No `--enable-gpl`, no `--enable-nonfree`, no `--enable-version3`.
 - They are loaded by `libffmpegJNI.so`, built from the `decoder_ffmpeg` module of
   [AndroidX Media3 1.6.1](https://github.com/androidx/media/tree/1.6.1/libraries/decoder_ffmpeg) (Apache License 2.0).
 
